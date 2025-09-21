@@ -1,0 +1,336 @@
+<!-- career-assessment.html (replace the file with this full content) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Career Assessment</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="style.css" rel="stylesheet" />
+</head>
+<body>
+  <!-- Simple header to match site look -->
+  <header class="header">
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;">
+      <div class="logo">Career & Skills</div>
+      <div class="search-bar">
+        <input id="searchInput" type="text" placeholder="Search site..." />
+      </div>
+      <nav class="nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a class="active" href="career-assessment.html">Assessment</a></li>
+          <li><a href="skills-development.html">Skills</a></li>
+          <li><a href="interview-prep.html">Interview</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main style="margin-top:90px;">
+    <section class="container">
+      <h1 style="color:#4a007c;margin-bottom:10px;">Career Assessment</h1>
+      <p style="margin-bottom:20px;">
+        Complete the short assessment below to discover strengths, interests, and starting career directions with practical next steps.
+      </p>
+
+      <!-- Part A: Interests (Likert 1–5) -->
+      <div class="service-card" id="partA">
+        <h3>Part A: Interests (rate 1–5)</h3>
+        <p>1=Strongly Disagree, 5=Strongly Agree</p>
+        <div class="grid" style="display:grid;grid-template-columns:1fr;gap:10px;">
+          <!-- Categories: Tech, Analytical, People, Creative, Practical, Business -->
+          <!-- 12 items: 2 per category -->
+          <label>1. I enjoy building or coding software or electronics.
+            <input type="number" min="1" max="5" value="3" data-cat="Tech" />
+          </label>
+          <label>2. I like exploring AI, cybersecurity, or data tools.
+            <input type="number" min="1" max="5" value="3" data-cat="Tech" />
+          </label>
+
+          <label>3. I like solving logic puzzles and analyzing data.
+            <input type="number" min="1" max="5" value="3" data-cat="Analytical" />
+          </label>
+          <label>4. I enjoy math, quantitative reasoning, and research.
+            <input type="number" min="1" max="5" value="3" data-cat="Analytical" />
+          </label>
+
+          <label>5. I like mentoring, teaching, or customer interaction.
+            <input type="number" min="1" max="5" value="3" data-cat="People" />
+          </label>
+          <label>6. I enjoy teamwork, leadership, and communication.
+            <input type="number" min="1" max="5" value="3" data-cat="People" />
+          </label>
+
+          <label>7. I enjoy design, writing, or content creation.
+            <input type="number" min="1" max="5" value="3" data-cat="Creative" />
+          </label>
+          <label>8. I like brainstorming and visual problem‑solving.
+            <input type="number" min="1" max="5" value="3" data-cat="Creative" />
+          </label>
+
+          <label>9. I prefer hands‑on work with hardware or labs.
+            <input type="number" min="1" max="5" value="3" data-cat="Practical" />
+          </label>
+          <label>10. I enjoy building devices or fixing real‑world systems.
+            <input type="number" min="1" max="5" value="3" data-cat="Practical" />
+          </label>
+
+          <label>11. I am interested in startups, marketing, or finance.
+            <input type="number" min="1" max="5" value="3" data-cat="Business" />
+          </label>
+          <label>12. I like planning, pitching, and managing projects.
+            <input type="number" min="1" max="5" value="3" data-cat="Business" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Part B: Skill self‑ratings -->
+      <div class="service-card" id="partB">
+        <h3>Part B: Skill Self‑Ratings (1–5)</h3>
+        <div class="grid" style="display:grid;grid-template-columns:1fr;gap:10px;">
+          <label>Coding / Scripting
+            <input type="number" min="1" max="5" value="3" data-cat="Tech" />
+          </label>
+          <label>Electronics / Hardware
+            <input type="number" min="1" max="5" value="3" data-cat="Practical" />
+          </label>
+          <label>Math / Statistics
+            <input type="number" min="1" max="5" value="3" data-cat="Analytical" />
+          </label>
+          <label>Communication / Public Speaking
+            <input type="number" min="1" max="5" value="3" data-cat="People" />
+          </label>
+          <label>Design / UX / Content
+            <input type="number" min="1" max="5" value="3" data-cat="Creative" />
+          </label>
+          <label>Business / Strategy
+            <input type="number" min="1" max="5" value="3" data-cat="Business" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Part C: Work values -->
+      <div class="service-card" id="partC">
+        <h3>Part C: Work Values (select all that matter)</h3>
+        <label><input type="checkbox" data-value="Impact" /> Positive social impact</label><br />
+        <label><input type="checkbox" data-value="Innovation" /> Innovation and creativity</label><br />
+        <label><input type="checkbox" data-value="Stability" /> Job stability</label><br />
+        <label><input type="checkbox" data-value="Earnings" /> Higher earnings</label><br />
+        <label><input type="checkbox" data-value="Independence" /> Autonomy / flexible work</label><br />
+      </div>
+
+      <!-- Part D: Aptitude quick check (score + feedback) -->
+      <div class="service-card" id="partD">
+        <h3>Part D: Aptitude Quick Check</h3>
+        <p>Select one option for each question.</p>
+        <ol>
+          <li>Which is a prime number?
+            <div>
+              <label><input type="radio" name="q1" value="A" /> 21</label>
+              <label><input type="radio" name="q1" value="B" data-correct="1" /> 29</label>
+              <label><input type="radio" name="q1" value="C" /> 35</label>
+            </div>
+          </li>
+          <li>Binary of 6 is:
+            <div>
+              <label><input type="radio" name="q2" value="A" /> 1011</label>
+              <label><input type="radio" name="q2" value="B" data-correct="1" /> 110</label>
+              <label><input type="radio" name="q2" value="C" /> 1001</label>
+            </div>
+          </li>
+          <li>Series: 2, 6, 12, 20, ? 
+            <div>
+              <label><input type="radio" name="q3" value="A" /> 26</label>
+              <label><input type="radio" name="q3" value="B" data-correct="1" /> 30</label>
+              <label><input type="radio" name="q3" value="C" /> 32</label>
+            </div>
+          </li>
+          <li>Ohm’s Law: V = ?
+            <div>
+              <label><input type="radio" name="q4" value="A" data-correct="1" /> I × R</label>
+              <label><input type="radio" name="q4" value="B" /> R / I</label>
+              <label><input type="radio" name="q4" value="C" /> I / R</label>
+            </div>
+          </li>
+          <li>Which is a soft skill?
+            <div>
+              <label><input type="radio" name="q5" value="A" /> SQL</label>
+              <label><input type="radio" name="q5" value="B" data-correct="1" /> Communication</label>
+              <label><input type="radio" name="q5" value="C" /> React</label>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <!-- Actions -->
+      <div class="service-card">
+        <button id="calcBtn" class="cta-button">Generate Results</button>
+        <button id="resetBtn" class="cta-button" style="margin-left:10px;">Reset</button>
+      </div>
+
+      <!-- Results -->
+      <div class="service-card" id="results" style="display:none;">
+        <h3>Your Results</h3>
+        <p id="scoreSummary"></p>
+        <h4>Recommended Paths</h4>
+        <div id="recommendations"></div>
+
+        <h4>Next Steps</h4>
+        <ul id="nextSteps"></ul>
+
+        <h4>Aptitude Feedback</h4>
+        <p id="aptFeedback"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Back to top (reuses global behavior) -->
+  <button id="backToTopBtn" title="Back to top">↑</button>
+
+  <!-- Optional: reuse chatbot if included on this page in index.html -->
+  <!-- Include global script for search/back-to-top if desired -->
+  <script>
+    (function () {
+      const categoryOrder = ["Tech", "Analytical", "People", "Creative", "Practical", "Business"];
+
+      function sumCategory() {
+        const inputs = document.querySelectorAll('#partA input[type="number"], #partB input[type="number"]');
+        const totals = { Tech:0, Analytical:0, People:0, Creative:0, Practical:0, Business:0 };
+        inputs.forEach(inp => {
+          const cat = inp.dataset.cat;
+          const v = Math.max(1, Math.min(5, parseInt(inp.value || "0", 10)));
+          if (totals[cat] != null) totals[cat] += v;
+        });
+        return totals;
+      }
+
+      function aptitudeScore() {
+        const radios = document.querySelectorAll('#partD input[type="radio"][data-correct]');
+        let score = 0;
+        radios.forEach(r => {
+          const name = r.name;
+          const checked = document.querySelector('input[name="' + name + '"]:checked');
+          if (checked && checked.hasAttribute('data-correct')) score += 1;
+        });
+        return score;
+      }
+
+      function valuesSelected() {
+        const vals = [];
+        document.querySelectorAll('#partC input[type="checkbox"]:checked').forEach(c => vals.push(c.dataset.value));
+        return vals;
+      }
+
+      function recommend(totals, values, apt) {
+        // Rank categories
+        const ranked = Object.entries(totals).sort((a, b) => b[1] - a[1]).map(([k]) => k);
+        const top = ranked.slice(0, 2);
+
+        const rec = [];
+        function add(title, why, roles, skills) {
+          rec.push({ title, why, roles, skills });
+        }
+
+        // Simple rules by top categories
+        if (top.includes("Tech") && top.includes("Analytical")) {
+          add("Software/AI/Cybersecurity",
+              "Strong Tech and Analytical scores point to programming, data, or security roles.",
+              ["Software Developer", "Data Analyst", "Cybersecurity Analyst"],
+              ["Python/JS", "DSA", "Databases", "Linux/Networking"]);
+        }
+        if (top.includes("Practical") && top.includes("Tech")) {
+          add("Electronics/Embedded/IoT",
+              "Hands‑on and tech interests align with embedded systems, IoT, or hardware.",
+              ["Embedded Engineer", "IoT Developer", "Electronics Design"],
+              ["C/C++", "Microcontrollers", "PCB basics", "Sensors/Protocols"]);
+        }
+        if (top.includes("Creative") && top.includes("Business")) {
+          add("Product/UX/Content",
+              "Creative and business mix suits product roles, UX, or growth/content.",
+              ["Product Manager (entry)", "UI/UX Intern", "Content/Marketing"],
+              ["User research", "Wireframing", "Analytics", "Storytelling"]);
+        }
+        if (top.includes("People") && top.includes("Business")) {
+          add("Client/Consulting/Operations",
+              "People and business strengths fit client‑facing or ops/PM roles.",
+              ["Business Analyst", "Operations/PM", "Customer Success"],
+              ["Excel/Docs", "Communication", "Dashboards", "Stakeholder mgmt"]);
+        }
+        if (rec.length === 0) {
+          add("Explore Mix",
+              "Scores are balanced; explore multiple paths with short projects.",
+              ["Generalist Intern", "Campus Projects", "Hackathons"],
+              ["Pick 2 tracks", "Build small demos", "Share on GitHub/LinkedIn"]);
+        }
+
+        // Values refinement
+        const next = [];
+        if (values.includes("Innovation")) next.push("Join hackathons and ship 2 portfolio projects in 4 weeks.");
+        if (values.includes("Stability")) next.push("Target PSU/government exams or large stable firms' internships.");
+        if (values.includes("Earnings")) next.push("Learn in‑demand skills (cloud, data, security) and prepare for referrals.");
+        if (values.includes("Impact")) next.push("Contribute to open‑source or NGOs with tech solutions for visibility.");
+        if (values.includes("Independence")) next.push("Target freelancing gigs and product MVPs to build autonomy.");
+
+        // Aptitude feedback
+        let aptText = "Aptitude score: " + apt + "/5. ";
+        aptText += apt >= 4
+          ? "Great baseline—consider advanced problem‑solving roles."
+          : (apt >= 2 ? "Good start—practice daily aptitude for 15–20 minutes." : "Focus on basics with NCERT and simple puzzles first.");
+
+        return { rec, next, aptText, ranked };
+      }
+
+      function render(totals, out) {
+        // Summary
+        const scoreSummary = document.getElementById("scoreSummary");
+        scoreSummary.textContent = categoryOrder.map(k => k + ": " + (totals[k] || 0)).join(" | ");
+
+        // Recommendations
+        const recommendations = document.getElementById("recommendations");
+        recommendations.innerHTML = "";
+        out.rec.forEach(item => {
+          const div = document.createElement("div");
+          div.style.marginBottom = "12px";
+          div.innerHTML = "<strong>" + item.title + "</strong><br/>" +
+            "<em>" + item.why + "</em><br/>" +
+            "Sample roles: " + item.roles.join(", ") + "<br/>" +
+            "Build skills: " + item.skills.join(", ");
+          recommendations.appendChild(div);
+        });
+
+        // Next steps
+        const ul = document.getElementById("nextSteps");
+        ul.innerHTML = "";
+        (out.next.length ? out.next : ["Pick one recommendation and build a 2‑week mini‑project."]).forEach(s => {
+          const li = document.createElement("li");
+          li.textContent = s;
+          ul.appendChild(li);
+        });
+
+        // Aptitude
+        const aptFeedback = document.getElementById("aptFeedback");
+        aptFeedback.textContent = out.aptText;
+
+        document.getElementById("results").style.display = "block";
+        window.scrollTo({ top: document.getElementById("results").offsetTop - 60, behavior: "smooth" });
+      }
+
+      document.getElementById("calcBtn").addEventListener("click", function () {
+        const totals = sumCategory();
+        const apt = aptitudeScore();
+        const vals = valuesSelected();
+        const out = recommend(totals, vals, apt);
+        render(totals, out);
+      });
+
+      document.getElementById("resetBtn").addEventListener("click", function () {
+        document.querySelectorAll('input[type="number"]').forEach(i => i.value = 3);
+        document.querySelectorAll('input[type="checkbox"]').forEach(c => c.checked = false);
+        document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+        document.getElementById("results").style.display = "none";
+      });
+    })();
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

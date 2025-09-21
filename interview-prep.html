@@ -1,0 +1,125 @@
+<!-- interview-prep.html (replace the file with this full content) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Interview Preparation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="style.css" rel="stylesheet" />
+</head>
+<body>
+  <header class="header">
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;">
+      <div class="logo">Career & Skills</div>
+      <div class="search-bar">
+        <input id="searchInput" type="text" placeholder="Search site..." />
+      </div>
+      <nav class="nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="career-assessment.html">Assessment</a></li>
+          <li><a href="skills-development.html">Skills</a></li>
+          <li><a class="active" href="interview-prep.html">Interview</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main style="margin-top:90px;">
+    <section class="container">
+      <h1 style="color:#4a007c;margin-bottom:10px;">Interview Preparation</h1>
+      <p>Use these structured prompts, templates, and practice questions to prepare efficiently.</p>
+
+      <!-- HR Basics -->
+      <div class="service-card">
+        <h3>HR Essentials</h3>
+        <ul>
+          <li>Tell me about yourself — 60–90 seconds with present → past → future structure.</li>
+          <li>Strengths & weaknesses — 1 strength with example, 1 growth area with plan.</li>
+          <li>Why this company/role — align values, skills, and recent company news or product.</li>
+          <li>Teamwork conflict — STAR: situation, task, action, result with learning.</li>
+          <li>Leadership or initiative — small project or campus example with impact metrics.</li>
+        </ul>
+      </div>
+
+      <!-- STAR Templates -->
+      <div class="service-card">
+        <h3>STAR Templates</h3>
+        <p>Situation: context and problem; Task: responsibility; Action: steps; Result: outcome and learning.</p>
+        <ul>
+          <li>Optimization story — reduced time/cost/errors by X% using steps A/B/C.</li>
+          <li>Customer focus story — identified need, implemented solution, improved satisfaction.</li>
+          <li>Learning agility — picked new tool fast and delivered a working demo.</li>
+        </ul>
+      </div>
+
+      <!-- Technical Focus -->
+      <div class="service-card">
+        <h3>Technical Focus</h3>
+        <p>Customize practice to stream or target role and prepare problem‑solution narratives.</p>
+        <ul>
+          <li>ECE: biasing basics, filters, microcontrollers, and a small embedded demo.</li>
+          <li>CS/AI: DSA CRUD tasks, REST/DOM, small ML pipeline or data cleaning.</li>
+          <li>Cybersecurity: HTTP, sessions, OWASP examples, and basic Linux/networking.</li>
+        </ul>
+      </div>
+
+      <!-- Mock Interview -->
+      <div class="service-card">
+        <h3>Mock Interview</h3>
+        <p>Click Start to get randomized HR/Technical questions and practice concise answers.</p>
+        <div style="display:flex;gap:10px;margin-bottom:10px;">
+          <button id="startMock" class="cta-button">Start</button>
+          <button id="nextQ" class="cta-button">Next</button>
+        </div>
+        <div id="mockQ" style="font-weight:600;margin:10px 0;"></div>
+        <div id="coach" style="font-size:0.95rem;color:#555;"></div>
+      </div>
+    </section>
+  </main>
+
+  <button id="backToTopBtn" title="Back to top">↑</button>
+
+  <script>
+    (function () {
+      const hr = [
+        "Tell me about yourself.",
+        "Describe a conflict you resolved.",
+        "What is a recent failure and learning?",
+        "Why this role and company?",
+        "Describe a leadership experience."
+      ];
+      const tech = [
+        "Explain a project architecture you built.",
+        "Debug story: a hard bug you fixed.",
+        "Trade‑off you made in a design.",
+        "Data structure you used and why.",
+        "Walk through your testing approach."
+      ];
+      const coachMap = {
+        "Tell me about yourself.": "Present → past → future, 60–90s; end with why the role fits.",
+        "Describe a conflict you resolved.": "STAR; emphasize listening and resolution.",
+        "What is a recent failure and learning?": "Show ownership and a clear learning loop.",
+        "Why this role and company?": "Skills match + mission/product alignment.",
+        "Describe a leadership experience.": "Influence without title counts; impact matters.",
+        "Explain a project architecture you built.": "Sketch components, data flow, and choices.",
+        "Debug story: a hard bug you fixed.": "Symptoms → hypothesis → experiments → fix.",
+        "Trade‑off you made in a design.": "Compare options and justify constraints.",
+        "Data structure you used and why.": "Time/space complexity and operations.",
+        "Walk through your testing approach.": "Unit/integration, edge cases, automation."
+      };
+      const bag = [...hr, ...tech];
+      const q = document.getElementById("mockQ");
+      const coach = document.getElementById("coach");
+      function ask() {
+        const item = bag[Math.floor(Math.random() * bag.length)];
+        q.textContent = item;
+        coach.textContent = coachMap[item] || "Be structured and concise.";
+      }
+      document.getElementById("startMock").addEventListener("click", ask);
+      document.getElementById("nextQ").addEventListener("click", ask);
+    })();
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

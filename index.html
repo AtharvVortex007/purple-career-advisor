@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PURPLE SKILLS AND CAREER ADVISOR Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">PURPLE SKILLS AND CAREER ADVISOR</div>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search for services or topics...">
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section class="hero-section" id="home">
+            <div class="container">
+                <h1>Find Your Purpose. Shape Your Future.</h1>
+                <p>
+                    Career and Skills Guidance platform for 10th, 12th, and college students. Get personalized advice and resources from our AI CareerBot.
+                </p>
+                <a href="#services" class="cta-button">Explore Services</a>
+            </div>
+        </section>
+        <section id="services" class="services-section">
+            <div class="container">
+                <h2>Our Services</h2>
+                <div class="service-grid">
+                    <div class="service-card">
+                        <h3>Career Assessment</h3>
+                        <p>Discover careers that match your skills, interests, and personality with our AI-powered assessment.</p>
+                        <button onclick="location.href='career-assessment.html'">Explore</button>
+                    </div>
+                    <div class="service-card">
+                        <h3>Skills Development</h3>
+                        <p>Identify skill gaps and get a personalized roadmap with resources to level up your professional abilities.</p>
+                        <button onclick="location.href='skills-development.html'">Explore</button>
+                    </div>
+                    <div class="service-card">
+                        <h3>Interview Prep</h3>
+                        <p>Practice for your dream job with mock interviews and expert tips to boost your confidence.</p>
+                        <button onclick="location.href='interview-prep.html'">Explore</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="about" class="about-section">
+            <div class="container">
+                <h2>About Us</h2>
+                <p>
+                    This website is created to help 10th, 12th, and college-going students in choosing their careers, discovering their skills, and preparing for interviews. We believe in empowering students to make informed choices for their professional journey.
+                </p>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 PURPLE SKILLS AND CAREER ADVISOR Platform. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <div id="chatbot-container">
+        <button id="chatbot-toggle">🤖</button>
+        <div id="chatbot-window" class="hidden">
+            <div class="chatbot-header">
+                <h3>CareerBot</h3>
+                <button id="chatbot-close">&times;</button>
+            </div>
+            <div id="chat-messages"></div>
+            <div class="chatbot-input">
+                <input type="text" id="chat-input" placeholder="Ask about careers, skills, etc...">
+                <button id="chat-send">Send</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="contact-container">
+        <button id="contact-toggle">Contact Us</button>
+        <div id="contact-modal" class="hidden">
+            <div class="contact-header">
+                <h3>Contact Us</h3>
+                <button id="contact-close">&times;</button>
+            </div>
+            <form id="contact-form">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="4" required></textarea>
+
+                <button type="submit" class="cta-button">Send Message</button>
+            </form>
+        </div>
+    </div>
+    
+    <button id="backToTopBtn" title="Go to top">▲</button>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!-- skills-development.html (replace the file with this full content) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Skills Development</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="style.css" rel="stylesheet" />
+</head>
+<body>
+  <header class="header">
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;">
+      <div class="logo">Career & Skills</div>
+      <div class="search-bar">
+        <input id="searchInput" type="text" placeholder="Search site..." />
+      </div>
+      <nav class="nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="career-assessment.html">Assessment</a></li>
+          <li><a class="active" href="skills-development.html">Skills</a></li>
+          <li><a href="interview-prep.html">Interview</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main style="margin-top:90px;">
+    <section class="container">
+      <h1 style="color:#4a007c;margin-bottom:10px;">Skills Development</h1>
+      <p>Pick a track and check off items as progress is made; progress is saved on the device.</p>
+
+      <!-- Track: ECE Core -->
+      <div class="service-card">
+        <h3>ECE Core Roadmap</h3>
+        <ul id="ece-track">
+          <li><label><input type="checkbox" /> Circuit analysis refresher + basic filters</label></li>
+          <li><label><input type="checkbox" /> Signals & Systems essentials + convolution practice</label></li>
+          <li><label><input type="checkbox" /> Digital design basics: Boolean, FSM, timing</label></li>
+          <li><label><input type="checkbox" /> Embedded C + Arduino/STM basics</label></li>
+          <li><label><input type="checkbox" /> MATLAB/Octave for simulation plots</label></li>
+          <li><label><input type="checkbox" /> Simple IoT project: sensor → MCU → serial dashboard</label></li>
+        </ul>
+      </div>
+
+      <!-- Track: CS & AI -->
+      <div class="service-card">
+        <h3>CS & AI Roadmap</h3>
+        <ul id="cs-track">
+          <li><label><input type="checkbox" /> Python basics + OOP + virtualenv</label></li>
+          <li><label><input type="checkbox" /> DSA: arrays, strings, hash maps, sorting</label></li>
+          <li><label><input type="checkbox" /> Web dev: HTML, CSS, JavaScript + DOM</label></li>
+          <li><label><input type="checkbox" /> Git & GitHub workflow + README portfolio</label></li>
+          <li><label><input type="checkbox" /> Databases: SQL CRUD + simple schema</label></li>
+          <li><label><input type="checkbox" /> ML starter: train/test split + baseline model</label></li>
+        </ul>
+      </div>
+
+      <!-- Track: Cybersecurity -->
+      <div class="service-card">
+        <h3>Cybersecurity Starter</h3>
+        <ul id="sec-track">
+          <li><label><input type="checkbox" /> Linux shell + file perms + SSH</label></li>
+          <li><label><input type="checkbox" /> Networking: OSI, TCP/IP, ports</label></li>
+          <li><label><input type="checkbox" /> Web basics: HTTP, cookies, sessions</label></li>
+          <li><label><input type="checkbox" /> OWASP Top 10 overview + lab practice</label></li>
+          <li><label><input type="checkbox" /> Simple web pentest on local app</label></li>
+          <li><label><input type="checkbox" /> SOC basics: logs, alerts, triage</label></li>
+        </ul>
+      </div>
+
+      <!-- Track: Soft Skills -->
+      <div class="service-card">
+        <h3>Soft Skills Sprint</h3>
+        <ul id="soft-track">
+          <li><label><input type="checkbox" /> Resume: 1‑page, action verbs, metrics</label></li>
+          <li><label><input type="checkbox" /> LinkedIn: headline, about, featured work</label></li>
+          <li><label><input type="checkbox" /> Communication: 2‑minute self intro</label></li>
+          <li><label><input type="checkbox" /> Aptitude: 15‑minute daily practice</label></li>
+          <li><label><input type="checkbox" /> Mock interview with STAR stories</label></li>
+          <li><label><input type="checkbox" /> Public GitHub project with README</label></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <button id="backToTopBtn" title="Back to top">↑</button>
+
+  <script>
+    // Save progress to localStorage
+    (function () {
+      const lists = ["ece-track","cs-track","sec-track","soft-track"];
+      function keyFor(id){ return "track:" + id; }
+
+      function load(id) {
+        const saved = JSON.parse(localStorage.getItem(keyFor(id) )|| "[]");
+        const checkboxes = document.querySelectorAll("#" + id + " input[type='checkbox']");
+        checkboxes.forEach((cb, i) => cb.checked = !!saved[i]);
+      }
+      function save(id) {
+        const checkboxes = Array.from(document.querySelectorAll("#" + id + " input[type='checkbox']"));
+        const state = checkboxes.map(cb => cb.checked);
+        localStorage.setItem(keyFor(id), JSON.stringify(state));
+      }
+      lists.forEach(id => {
+        load(id);
+        document.getElementById(id).addEventListener("change", () => save(id));
+      });
+    })();
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
